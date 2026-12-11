@@ -34,10 +34,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Mise
+      - name: Set up mise
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          install_args: --locked go node pnpm golangci-lint oxfmt jactionlint go:golang.org/x/vuln/cmd/govulncheck
+          install_args: --locked go node pnpm golangci-lint github:oxc-project/oxc jactionlint go:golang.org/x/vuln/cmd/govulncheck
 
       - name: Resolve caches
         id: cache
@@ -54,7 +54,7 @@ jobs:
             ${{ steps.cache.outputs.modules }}
             ${{ steps.cache.outputs.pnpm }}
             ~/.cache/golangci-lint
-          key: ${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('go.sum', 'web/pnpm-lock.yaml', '.mise/mise.lock', '.golangci.yml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('go.sum', 'web/pnpm-lock.yaml', 'mise.lock', '.golangci.yml') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-
 
       - name: Install dependencies
