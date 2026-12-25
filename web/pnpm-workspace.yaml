@@ -1,3 +1,12 @@
 packages: []
 minimumReleaseAgeExclude:
   - "@woodleighschool/*"
+
+overrides:
+  "@hey-api/openapi-ts@0.99.0>typescript:peer": "-"
+
+# The generator uses the compiler API removed in TypeScript 7.
+packageExtensions:
+  "@hey-api/openapi-ts@0.99.0":
+    dependencies:
+      typescript: 6.0.3
