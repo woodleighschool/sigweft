@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.2](https://github.com/woodleighschool/sigweft/compare/v2.0.1...v2.0.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **go:** update module github.com/woodleighschool/goodies/auth (v1.2.0 → v1.2.1) ([#104](https://github.com/woodleighschool/sigweft/issues/104)) ([47b873a](https://github.com/woodleighschool/sigweft/commit/47b873a5c048c59ee3e5460c611454f2bf17c6aa))
+* **npm:** update dependency @base-ui/react (1.9.0 → 1.10.0) ([#112](https://github.com/woodleighschool/sigweft/issues/112)) ([38732a7](https://github.com/woodleighschool/sigweft/commit/38732a7176e645eb594d180463208bc5649014b2))
+* **npm:** update dependency lucide-react (1.93.0 → 1.94.0) ([#107](https://github.com/woodleighschool/sigweft/issues/107)) ([1561c05](https://github.com/woodleighschool/sigweft/commit/1561c059a7a9b1bfbb2b36ce5b619ea568ce6f02))
+* **npm:** update dependency lucide-react (1.94.0 → 1.95.0) ([#119](https://github.com/woodleighschool/sigweft/issues/119)) ([b2bca56](https://github.com/woodleighschool/sigweft/commit/b2bca56c0639879b85f3b6c4ce5799cabebf253a))
+* **npm:** update dependency lucide-react (1.95.0 → 1.96.0) ([#120](https://github.com/woodleighschool/sigweft/issues/120)) ([4ca18a1](https://github.com/woodleighschool/sigweft/commit/4ca18a1ed11cce1148fbc054fc817936b9e97d01))
+* **npm:** update tanstack-query monorepo (5.108.7 → 5.108.8) ([#108](https://github.com/woodleighschool/sigweft/issues/108)) ([fa143dc](https://github.com/woodleighschool/sigweft/commit/fa143dca0ba70fa3d11008e8eb8132975e20a07a))
+* **npm:** update tanstack-query monorepo (5.108.8 → 5.108.9) ([#114](https://github.com/woodleighschool/sigweft/issues/114)) ([79a03a1](https://github.com/woodleighschool/sigweft/commit/79a03a12222bf08208e9836a6daa24c53d961ea2))
+
 ## [2.0.1](https://github.com/woodleighschool/sigweft/compare/v2.0.0...v2.0.1) (2026-12-17)
 
 
