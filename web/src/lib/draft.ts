@@ -7,7 +7,7 @@ export function draftKey(form: Form, user?: Identity): string {
     : `sigweft:${form.title}`;
 }
 
-export function restoreDraft(form: Form, json: string | null, user?: Identity): Values {
+function restoreDraft(form: Form, json: string | null, user?: Identity): Values {
   const prefills: Values = {};
   for (const field of form.fields ?? []) {
     if (field.prefill && user?.[field.prefill]) prefills[field.id] = user[field.prefill];

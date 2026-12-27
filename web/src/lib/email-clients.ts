@@ -1,4 +1,4 @@
-export const emailClients = {
+const emailClients = {
   "outlook-web": {
     label: "Outlook Web",
     steps: [
