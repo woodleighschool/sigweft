@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/alexedwards/scs/v2"
-	authoidc "github.com/woodleighschool/goodies/auth/oidc"
+	authoidc "github.com/woodleighschool/goodies/auth/v3/oidc"
 	"github.com/woodleighschool/sigweft/internal/config"
 )
 

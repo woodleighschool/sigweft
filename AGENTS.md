@@ -4,7 +4,7 @@ Sigweft renders email signatures from external YAML, HTML templates and local or
 
 - `internal/config` loads and validates organisation configuration. `sigweft.schema.json` is generated from its types.
 - `internal/signature` resolves fields and renders the email artifact. It knows nothing about any particular organisation.
-- `internal/account` owns browser sessions and uses the shared `goodies/auth/oidc` flow. Signed-in identity and editable signature fields are separate.
+- `internal/account` owns browser sessions and uses the shared `goodies/auth/v3/oidc` flow. Signed-in identity and editable signature fields are separate.
 - `internal/server` exposes the form and rendering API. The OpenAPI document and TypeScript client are generated together.
 - `web` contains the React app and the bundle embedded into the Go binary.
 - `examples` contains editable configurations. People in examples and tests are fictional.
