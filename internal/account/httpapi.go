@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"github.com/danielgtaylor/huma/v2"
-	authoidc "github.com/woodleighschool/goodies/auth/oidc"
+	authoidc "github.com/woodleighschool/goodies/auth/v3/oidc"
 )
 
 // Session describes the login capability and current authenticated user.
