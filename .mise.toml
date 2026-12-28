@@ -21,6 +21,12 @@ lockfile = true
 config_roots = ["web"]
 lockfile = true
 
+[task_config]
+includes = [
+  ".mise/tasks",
+  "git::https://github.com/woodleighschool/.github.git//mise/go/module.toml",
+]
+
 [tasks.go-deps]
 run = "go mod download"
 
@@ -69,9 +75,6 @@ test -z "$generated_status" || {
   { task = "backend" },
 ]
 
-[tasks.test]
-run = ["go vet ./...", "go test -race -count=1 ./..."]
-
 [tasks.format]
 run = ["go fmt ./...", "oxfmt ."]
 
@@ -83,15 +86,6 @@ run = "golangci-lint run"
 
 [tasks.lint-fix]
 run = "golangci-lint run --fix"
-
-[tasks.tidy]
-run = "go mod tidy"
-
-[tasks.tidy-check]
-run = "go mod tidy -diff"
-
-[tasks.vulncheck]
-run = "govulncheck ./..."
 
 [tasks.check]
 run = [
