@@ -25,10 +25,8 @@ lockfile = true
 includes = [
   ".mise/tasks",
   "git::https://github.com/woodleighschool/.github.git//mise/go/module.toml",
+  "git::https://github.com/woodleighschool/.github.git//mise/backend.toml",
 ]
-
-[tasks.go-deps]
-run = "go mod download"
 
 [tasks.deps]
 depends = ["go-deps", "//web:deps"]
@@ -76,22 +74,24 @@ test -z "$generated_status" || {
 ]
 
 [tasks.format]
-run = ["go fmt ./...", "oxfmt ."]
+depends = ["go-format"]
+run = "oxfmt ."
 
 [tasks.fmt-check]
-run = ["test -z \"$(gofmt -l cmd internal web/*.go)\"", "oxfmt --check ."]
+depends = ["go-fmt-check"]
+run = "oxfmt --check ."
 
 [tasks.lint]
-run = "golangci-lint run"
+depends = ["go-lint", "//web:lint"]
 
 [tasks.lint-fix]
-run = "golangci-lint run --fix"
+depends = ["go-lint-fix", "//web:lint-fix"]
 
 [tasks.check]
 run = [
   { task = "frontend-check" },
   { task = "fmt-check" },
-  { task = "lint" },
+  { task = "go-lint" },
   { task = "tidy-check" },
   { task = "test" },
   { task = "validate" },
