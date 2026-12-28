@@ -31,8 +31,8 @@ depends = ["go-deps", "//web:deps"]
 run = { tasks = ["dev-backend", "//web:dev"] }
 
 [tasks.dev-backend]
-env.SIGWEFT_LISTEN = "127.0.0.1:8787"
-run = 'go run ./cmd/sigweft serve --config "${SIGWEFT_CONFIG:-examples/studio/sigweft.yaml}"'
+shell = "sh -ec"
+run = 'SIGWEFT_LISTEN="${SIGWEFT_LISTEN:-127.0.0.1:8080}" go run ./cmd/sigweft serve --config "${SIGWEFT_CONFIG:-examples/studio/sigweft.yaml}"'
 
 [tasks.build]
 depends = ["//web:build"]
@@ -53,6 +53,7 @@ run = [
 
 [tasks.frontend-check]
 depends = ["generate"]
+shell = "sh -ec"
 run = [
   '''
 generated_status=$(git status --short --untracked-files=all -- sigweft.schema.json web/openapi.json web/src/lib/api-client)

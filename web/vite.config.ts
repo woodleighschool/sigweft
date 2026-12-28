@@ -3,6 +3,8 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+const listen = (process.env.SIGWEFT_LISTEN || ":8080").replace(/^:/, "127.0.0.1:");
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: { license: { fileName: "THIRD_PARTY_NOTICES.md" } },
@@ -16,8 +18,8 @@ export default defineConfig({
   },
   server: {
     host: "127.0.0.1",
-    port: 5177,
+    port: Number(process.env.VITE_PORT || 5173),
     strictPort: true,
-    proxy: { "/api": { target: "http://127.0.0.1:8787" } },
+    proxy: { "/api": `http://${listen}` },
   },
 });

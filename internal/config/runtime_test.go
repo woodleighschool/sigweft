@@ -12,7 +12,7 @@ func TestRuntimeSSOConfiguration(t *testing.T) {
 		{name: "public"},
 		{name: "partial credentials", env: map[string]string{"OIDC_CLIENT_ID": "client"}, wantError: true},
 		{name: "tenant issuer", env: map[string]string{"OIDC_ISSUER_URL": "https://identity.example.org/tenant", "OIDC_CLIENT_ID": "client", "OIDC_CLIENT_SECRET": "synthetic", "URL": "https://signatures.example.org"}, enabled: true},
-		{name: "local callback", env: map[string]string{"OIDC_ISSUER_URL": "https://identity.example.org/tenant", "OIDC_CLIENT_ID": "client", "OIDC_CLIENT_SECRET": "synthetic", "URL": "http://localhost:5177"}, enabled: true},
+		{name: "local callback", env: map[string]string{"OIDC_ISSUER_URL": "https://identity.example.org/tenant", "OIDC_CLIENT_ID": "client", "OIDC_CLIENT_SECRET": "synthetic", "URL": "http://localhost:5173"}, enabled: true},
 		{name: "missing callback", env: map[string]string{"OIDC_ISSUER_URL": "https://identity.example.org", "OIDC_CLIENT_ID": "client", "OIDC_CLIENT_SECRET": "synthetic"}, wantError: true},
 		{name: "insecure issuer", env: map[string]string{"OIDC_ISSUER_URL": "http://identity.example.org", "OIDC_CLIENT_ID": "client", "OIDC_CLIENT_SECRET": "synthetic", "URL": "https://app.example.org"}, wantError: true},
 		{name: "insecure callback", env: map[string]string{"OIDC_ISSUER_URL": "https://identity.example.org", "OIDC_CLIENT_ID": "client", "OIDC_CLIENT_SECRET": "synthetic", "URL": "http://app.example.org"}, wantError: true},

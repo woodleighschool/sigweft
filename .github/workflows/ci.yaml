@@ -34,19 +34,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up mise
+      - name: Setup Mise
         uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install_args: --locked go node pnpm golangci-lint github:oxc-project/oxc arbitre go:golang.org/x/vuln/cmd/govulncheck
 
-      - name: Resolve caches
+      - name: Cache Paths
         id: cache
         run: |
           echo "build=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
           echo "modules=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
           echo "pnpm=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache dependencies
+      - name: Cache Dependencies
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -57,16 +57,16 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('go.sum', 'web/pnpm-lock.yaml', 'mise.lock', '.golangci.yml') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Install dependencies
+      - name: Install Dependencies
         run: mise run deps
 
-      - name: Check application
+      - name: Check App
         run: mise run check
 
-      - name: Check dependency vulnerabilities
+      - name: Check Vulnerabilities
         run: mise run vulncheck
 
-      - name: Lint workflows
+      - name: Lint Workflows
         env:
           GH_TOKEN: ${{ github.token }}
         run: arbitre --online --shellcheck= --format github .github/workflows/*.yaml
